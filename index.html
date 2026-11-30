@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#191919">
+  <meta name="description" content="MathEGE — интерактивные карточки формул профильного ЕГЭ по математике. Вспоминай формулы и отслеживай прогресс.">
+  <title>MathEGE — формулы для ЕГЭ по математике</title>
+  <link rel="icon" href="assets/mascot/owl.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <script async src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" onload="window.dispatchEvent(new Event('mathege:math-ready'))"></script>
+  <script defer src="data/formulas.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <header class="header">
+    <div class="shell nav-row">
+      <a class="brand" href="#/" aria-label="MathEGE — на главную"><img src="assets/mascot/owl.png" alt="" width="34" height="34"><span>MathEGE<span class="brand-dot">.</span></span></a>
+      <nav class="nav" aria-label="Основная навигация"><a href="#/" data-nav="home">Формулы</a><a href="#/review" data-nav="review">Повторение <span class="nav-star">✳</span></a></nav>
+      <div class="header-progress" aria-live="polite"><span class="small-ring" aria-hidden="true">◉</span><strong id="global-learned">0</strong><span class="muted">запомнено</span></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="home-screen">
+      <section class="hero shell">
+        <div class="hero-main">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> ИНТЕРАКТИВНЫЙ СПРАВОЧНИК · ПРОФИЛЬНЫЙ ЕГЭ</div>
+          <h1>Формулы.<br><span class="type-outline">Не подглядывай.</span><br><span class="lime">Вспоминай.</span></h1>
+          <p class="lead">Сначала название — потом формула. Проверь память одним нажатием и собери свою коллекцию выученных правил.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#/" data-scroll-catalog>К формулам <span>↗</span></a><a class="btn btn-quiet" href="#/review">Повторить изученное <span>↗</span></a></div>
+          <div class="hero-metrics"><div><strong id="hero-total">0</strong><small>формул</small></div><span class="metric-rule"></span><div><strong>19</strong><small>номеров ЕГЭ</small></div><span class="metric-rule"></span><div><strong id="hero-pct">0%</strong><small>прогресс</small></div></div>
+        </div>
+        <div class="hero-visual" aria-label="Сова MathEGE и пример карточки">
+          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+          <div class="float-symbol s-one" aria-hidden="true">π</div><div class="float-symbol s-two" aria-hidden="true">√</div><div class="float-symbol s-three" aria-hidden="true">∑</div>
+          <img class="owl" src="assets/mascot/owl-spin.gif" alt="Вращающаяся сова MathEGE" width="320" height="320">
+          <button id="hero-demo" class="hero-demo" type="button" aria-expanded="false"><span class="demo-index">ФОРМУЛА 01 / ПРИМЕР</span><span class="demo-title">Теорема Пифагора</span><span id="hero-demo-body" class="demo-body">Нажми, чтобы открыть <span>↗</span></span></button>
+        </div>
+      </section>
+      <section class="how-strip shell" aria-label="Как пользоваться справочником">
+        <div class="how-step"><span class="step-num">01 /</span><span>Выбери номер ЕГЭ</span></div>
+        <span class="step-chevron">↗</span>
+        <div class="how-step"><span class="step-num">02 /</span><span>Вспомни формулу</span></div>
+        <span class="step-chevron">↗</span>
+        <div class="how-step"><span class="step-num">03 /</span><span>Открой и проверь себя</span></div>
+      </section>
+      <section id="catalog" class="catalog-section shell">
+        <div class="section-header"><div><p class="eyebrow quiet">ТВОЙ МАТЕМАТИЧЕСКИЙ АРСЕНАЛ</p><h2>Выбери задание<span class="lime">.</span></h2><p class="section-desc">Формулы сгруппированы по номерам профильного ЕГЭ.</p></div><div class="catalog-total" id="catalog-total">19 РАЗДЕЛОВ</div></div>
+        <div class="catalog-toolbar"><label class="search-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg><input id="catalog-search" type="search" placeholder="Найти тему или формулу…" autocomplete="off" aria-label="Поиск по темам и названиям формул"></label><div class="filters" role="group" aria-label="Фильтр заданий"><button type="button" class="chip active" data-catalog-filter="all" aria-pressed="true">Все</button><button type="button" class="chip" data-catalog-filter="todo" aria-pressed="false">Есть невыученные</button><button type="button" class="chip" data-catalog-filter="done" aria-pressed="false">Освоенные</button></div></div>
+        <div id="task-grid" class="task-grid"></div>
+        <div class="empty-state" id="catalog-empty" hidden><strong>Ничего не нашлось</strong><p>Попробуй другой запрос или сбрось фильтры.</p></div>
+      </section>
+      <section class="bottom-banner shell"><div><p class="eyebrow">ПРОВЕРЬ, ЧТО ПОМНИШЬ</p><h2>Без подсказок —<br><span class="lime">честнее.</span></h2><p>Случайные формулы, самостоятельная проверка и отдельный список того, что ещё стоит повторить.</p><a class="btn btn-primary" href="#/review">Начать повторение ↗</a></div><div class="banner-mark" aria-hidden="true">x²<br>+ y²</div></section>
+    </div>
+
+    <section id="task-screen" class="shell detail-page" hidden>
+      <div class="breadcrumbs"><a href="#/">← Все задания</a><span>/</span><span id="crumb-title"></span></div>
+      <div class="detail-heading"><div><p class="eyebrow quiet" id="task-overline">ЗАДАНИЕ № 1</p><h1 id="task-heading"></h1><p class="detail-desc" id="task-subheading"></p></div><div class="task-big-number" id="task-big-number">01</div></div>
+      <div class="topic-status"><div class="topic-stat"><span id="task-stat-learned">0</span><span class="muted">выучено</span><span class="muted">из</span><span id="task-stat-total">0</span></div><div class="track"><div id="task-progress-bar" class="track-fill"></div></div><span id="task-stat-percent" class="topic-percent">0%</span></div>
+      <div class="study-note"><span class="note-icon">✳</span><div><strong>Сначала попробуй вспомнить запись.</strong><p>Нажми на название, чтобы открыть формулу. Затем реши, запомнил ли ты её.</p></div></div>
+      <div class="task-toolbar"><label class="search-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="task-search" placeholder="Поиск формулы по названию…" autocomplete="off" aria-label="Поиск формулы"></label><div class="filters" role="group" aria-label="Фильтр формул"><button class="chip active" data-task-filter="all" aria-pressed="true">Все</button><button class="chip" data-task-filter="todo" aria-pressed="false">Повторить</button><button class="chip" data-task-filter="done" aria-pressed="false">Запомнены</button></div></div>
+      <div id="formula-grid" class="formula-grid"></div><div id="task-empty" class="empty-state" hidden><strong>По этому запросу формул нет</strong><p>Измени поиск или фильтр.</p></div>
+      <div class="detail-end"><div><strong>Проверим память?</strong><span>Случайный порядок и формула только после нажатия.</span></div><a class="btn btn-primary" href="#/review">Перейти к повторению ↗</a></div>
+    </section>
+
+    <section id="review-screen" class="shell review-page" hidden>
+      <div class="breadcrumbs"><a href="#/">← К каталогу</a><span>/</span><span>Повторение</span></div>
+      <div class="detail-heading"><div><p class="eyebrow quiet">РЕЖИМ ТРЕНИРОВКИ</p><h1>Вспомни <span class="lime">самостоятельно.</span></h1><p class="detail-desc">Вспомни формулу, открой ответ и оцени себя.</p></div><div class="review-stamp">↻</div></div>
+      <div class="review-controls"><div><label for="review-scope">Какие формулы повторять?</label><select id="review-scope"><option value="todo">Только ещё не выученные</option><option value="all">Все формулы</option><option value="done">Только запомненные</option></select></div><button class="btn btn-outline" id="restart-review" type="button">Перемешать заново ↻</button></div>
+      <div id="review-stage" class="review-stage"><div class="review-meta"><span id="review-position">1 / 1</span><span id="review-topic">Задание №1</span></div><div class="review-progress"><div id="review-progress-fill"></div></div><p class="review-caption">ВСПОМНИ ФОРМУЛУ</p><h2 id="review-title"></h2><button class="review-reveal" type="button" id="review-reveal">Показать формулу <span>↗</span></button><div id="review-answer" class="review-answer" hidden><div id="review-math" class="math-display"></div><p id="review-explain"></p><p id="review-tip" class="condition"></p><div class="review-decisions"><button class="btn btn-outline" id="review-again">Пока не помню ↺</button><button class="btn btn-primary" id="review-know">Вспомнил сам ✓</button></div></div><div id="review-skip-row" class="review-skip-row"><button class="text-link" id="review-skip" type="button">Пропустить →</button></div></div>
+      <div id="review-finish" class="review-finish" hidden><div class="finish-owl"><img src="assets/mascot/owl.png" alt="Сова MathEGE" width="140" height="140"></div><p class="eyebrow">РАУНД ЗАВЕРШЁН</p><h2>Формулы <span class="lime">повторены.</span></h2><p id="finish-description"></p><div class="finish-actions"><button class="btn btn-primary" id="finish-retry" type="button">Ещё один раунд ↗</button><a class="btn btn-outline" href="#/">В каталог</a></div></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><span>MathEGE<span class="lime">.</span> <span class="muted">· Формулы, которые остаются в памяти</span></span><span class="footer-note">Профильная математика · 19 заданий</span><button class="reset-link" id="reset-progress" type="button">Сбросить прогресс</button></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
